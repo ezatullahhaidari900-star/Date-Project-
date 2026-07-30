@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vinext dev",
+    "dev": "vite --config vite.static.config.js",
+    "dev:server": "vinext dev",
     "build": "node scripts/build.mjs",
     "start": "vinext start",
     "preview": "vinext start"
