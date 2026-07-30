@@ -4,11 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "vinext dev",
+    "build": "node scripts/build.mjs",
+    "start": "vinext start",
+    "preview": "vinext start"
   },
-  "devDependencies": {
+  "dependencies": {
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-server-dom-webpack": "^19.2.6",
+    "vinext": "^0.0.18",
     "vite": "^7.0.0"
   }
 }
