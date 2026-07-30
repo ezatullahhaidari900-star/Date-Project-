@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9f1239">
+  <meta name="description" content="یک دعوت عاشقانه و خاص">
+  <title>یک قرار کوچک، یک خاطرهٔ بزرگ ❤️</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="orb orb-three"></span>
+  </div>
+
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="brand">
+      <span class="brand-mark">♥</span>
+      <span>برای یک آدم خیلی خاص</span>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <div class="progress" id="progress" aria-label="مراحل دعوت">
+        <span class="progress-dot is-active"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+      </div>
+
+      <div class="step is-active" id="stepWelcome" data-step="0">
+        <div class="hero-heart" aria-hidden="true">
+          <span>♥</span>
+          <i></i>
+          <i></i>
+        </div>
+        <p class="eyebrow">یک سؤال کوچولو...</p>
+        <h1>آیا با من به یک<br><em>قرار عاشقانه</em> می‌آیی؟</h1>
+        <p class="lead">قول می‌دهم یک روز پر از خنده، غذای خوش‌مزه و خاطره‌های قشنگ باشد.</p>
+
+        <div class="answer-area" id="answerArea">
+          <button class="button button-primary" id="yesButton" type="button">
+            <span>بلی، با دل و جان</span>
+            <span class="button-icon">♥</span>
+          </button>
+          <button class="button button-ghost" id="noButton" type="button">نه، فکر کنم...</button>
+        </div>
+        <p class="playful-message" id="playfulMessage" aria-live="assertive"></p>
+      </div>
+
+      <div class="step" id="stepDate" data-step="1">
+        <button class="back-button" type="button" data-back aria-label="برگشت">←</button>
+        <div class="step-icon">📅</div>
+        <p class="eyebrow">عالی شد!</p>
+        <h2>کدام روز را برای ما انتخاب می‌کنی؟</h2>
+        <p class="lead compact">روزی را انتخاب کن که بدون عجله کنار هم باشیم.</p>
+
+        <label class="field">
+          <span>تاریخ قرار</span>
+          <input type="date" id="dateInput">
+        </label>
+
+        <label class="field">
+          <span>وقت دلخواه</span>
+          <select id="timeInput">
+            <option value="">یک وقت را انتخاب کن</option>
+            <option>صبحانه — ساعت ۹:۰۰</option>
+            <option>چاشت — ساعت ۱:۰۰</option>
+            <option>عصرانه — ساعت ۴:۰۰</option>
+            <option>شام — ساعت ۷:۰۰</option>
+          </select>
+        </label>
+
+        <button class="button button-primary button-wide" id="dateNext" type="button">
+          مرحلهٔ خوش‌مزه بعدی
+          <span class="button-icon">←</span>
+        </button>
+        <p class="form-error" id="dateError"></p>
+      </div>
+
+      <div class="step" id="stepFood" data-step="2">
+        <button class="back-button" type="button" data-back aria-label="برگشت">←</button>
+        <div class="step-icon">🍽️</div>
+        <p class="eyebrow">حالا بخش خوش‌مزه</p>
+        <h2>دلت چی می‌خواهد بخوریم؟</h2>
+        <p class="lead compact">فقط یکی را انتخاب کن؛ دسر مهمان من!</p>
+
+        <div class="food-grid" id="foodGrid">
+          <button class="food-card" type="button" data-food="پیتزا">
+            <span class="food-emoji">🍕</span>
+            <strong>پیتزا</strong>
+            <small>گرم و پُر پنیر</small>
+          </button>
+          <button class="food-card" type="button" data-food="قابلی">
+            <span class="food-emoji">🍛</span>
+            <strong>قابلی</strong>
+            <small>اصیل و خوش‌عطر</small>
+          </button>
+          <button class="food-card" type="button" data-food="برگر">
+            <span class="food-emoji">🍔</span>
+            <strong>برگر</strong>
+            <small>ساده و دلچسپ</small>
+          </button>
+          <button class="food-card" type="button" data-food="قهوه و کیک">
+            <span class="food-emoji">🍰</span>
+            <strong>قهوه و کیک</strong>
+            <small>شیرین مثل این قرار</small>
+          </button>
+        </div>
+
+        <button class="button button-primary button-wide" id="foodNext" type="button" disabled>
+          تأیید قرار ما
+          <span class="button-icon">♥</span>
+        </button>
+      </div>
+
+      <div class="step" id="stepDone" data-step="3">
+        <div class="celebration-heart" aria-hidden="true">♥</div>
+        <p class="eyebrow">پس قرار شد!</p>
+        <h2>بهترین «بلی» دنیا بود ❤️</h2>
+        <p class="lead compact">حالا رسماً یک خاطرهٔ قشنگ در راه داریم.</p>
+
+        <div class="ticket">
+          <div class="ticket-top">
+            <span>قرار دونفره</span>
+            <span class="ticket-number">LOVE · 01</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-icon">📅</span>
+            <div>
+              <small>تاریخ</small>
+              <strong id="summaryDate">—</strong>
+            </div>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-icon">🕰️</span>
+            <div>
+              <small>وقت</small>
+              <strong id="summaryTime">—</strong>
+            </div>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-icon">🍽️</span>
+            <div>
+              <small>انتخاب خوش‌مزه</small>
+              <strong id="summaryFood">—</strong>
+            </div>
+          </div>
+          <div class="ticket-footer">با عشق رزرو شد ♥</div>
+        </div>
+
+        <button class="button button-primary button-wide" id="copyButton" type="button">
+          کاپی کردن نتیجه
+          <span class="button-icon">⧉</span>
+        </button>
+        <button class="text-button" id="restartButton" type="button">از اول ببینیم</button>
+      </div>
+    </section>
+
+    <footer>ساخته شده با <span>♥</span> برای یک لحظهٔ خاص</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status">نتیجه کاپی شد ❤️</div>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>
