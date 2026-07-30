@@ -14,11 +14,15 @@ const copyButton = document.querySelector("#copyButton");
 const restartButton = document.querySelector("#restartButton");
 const toast = document.querySelector("#toast");
 const floatingHearts = document.querySelector("#floatingHearts");
+const saveStatus = document.querySelector("#saveStatus");
+const databaseConfig = window.DATE_APP_CONFIG ?? {};
 
 const state = {
   currentStep: 0,
   noAttempts: 0,
   selectedFood: "",
+  submittedAnswers: new Set(),
+  sendingAnswers: new Set(),
 };
 
 const noMessages = [
@@ -79,6 +83,7 @@ function declineGracefully() {
   noButton.disabled = true;
   yesButton.style.transform = "scale(1)";
   yesButton.querySelector("span:first-child").textContent = "اگر نظرت تغییر کرد، بلی";
+  submitResponse("no");
 }
 
 function burstHearts() {
@@ -120,6 +125,7 @@ function finalizeInvitation() {
   document.querySelector("#summaryFood").textContent = state.selectedFood;
   goToStep(3);
   burstHearts();
+  submitResponse("yes");
 }
 
 function showToast(message) {
@@ -128,9 +134,72 @@ function showToast(message) {
   window.setTimeout(() => toast.classList.remove("is-visible"), 2300);
 }
 
+function setSaveStatus(status, message) {
+  if (!saveStatus) return;
+  saveStatus.className = `save-status is-${status}`;
+  saveStatus.textContent = message;
+}
+
+async function submitResponse(answer) {
+  if (state.sendingAnswers.has(answer) || state.submittedAnswers.has(answer)) return;
+
+  const { supabaseUrl, supabasePublishableKey } = databaseConfig;
+  if (!supabaseUrl || !supabasePublishableKey) {
+    setSaveStatus("error", "اتصال ذخیره‌سازی تنظیم نشده است.");
+    showToast("جواب ذخیره نشد؛ تنظیمات دیتابیس موجود نیست.");
+    return;
+  }
+
+  state.sendingAnswers.add(answer);
+  setSaveStatus("sending", "در حال فرستادن جواب شما...");
+
+  const payload = {
+    answer,
+    selected_date: answer === "yes" ? dateInput.value : null,
+    selected_time: answer === "yes" ? timeInput.value : null,
+    selected_food: answer === "yes" ? state.selectedFood : null,
+  };
+
+  try {
+    const response = await fetch(`${supabaseUrl}/rest/v1/date_responses`, {
+      method: "POST",
+      headers: {
+        apikey: supabasePublishableKey,
+        Authorization: `Bearer ${supabasePublishableKey}`,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const details = await response.text();
+      throw new Error(`Supabase returned ${response.status}: ${details}`);
+    }
+
+    state.sendingAnswers.delete(answer);
+    state.submittedAnswers.add(answer);
+    setSaveStatus("sent", "جواب شما با موفقیت فرستاده شد ✓");
+    if (answer === "no") {
+      playfulMessage.textContent = "جوابت ثبت شد؛ ممنون که صادق بودی 🌷";
+    }
+    showToast("جواب شما ثبت شد ❤️");
+  } catch (error) {
+    console.error("Could not save the invitation response.", error);
+    state.sendingAnswers.delete(answer);
+    setSaveStatus("error", "فرستادن جواب موفق نشد؛ لطفاً دوباره کوشش کن.");
+    if (answer === "no") {
+      playfulMessage.textContent = "جواب ذخیره نشد؛ صفحه را تازه کن و دوباره کوشش کن.";
+    }
+    showToast("جواب ذخیره نشد؛ لطفاً دوباره کوشش کن.");
+  }
+}
+
 function resetInvitation() {
   state.noAttempts = 0;
   state.selectedFood = "";
+  state.submittedAnswers.clear();
+  state.sendingAnswers.clear();
   dateInput.value = "";
   timeInput.value = "";
   playfulMessage.textContent = "";
@@ -143,6 +212,7 @@ function resetInvitation() {
   yesButton.querySelector("span:first-child").textContent = "بلی، با دل و جان";
   foodCards.forEach((card) => card.classList.remove("is-selected"));
   foodNext.disabled = true;
+  setSaveStatus("sending", "در حال فرستادن جواب شما...");
   goToStep(0);
 }
 

@@ -28,3 +28,12 @@ https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/
 ```
 
 Only the files inside `public/` are published.
+
+## View submitted answers
+
+The website saves accepted and declined invitations to Supabase. Open:
+
+**Supabase Dashboard → Table Editor → `date_responses`**
+
+The browser is allowed to insert responses but cannot read existing responses.
+Database setup SQL is available in `supabase/setup.sql`.
